@@ -93,17 +93,7 @@ Hệ thống xác thực người dùng qua màn hình đăng nhập (`FormDangN
 | **Kiến trúc phần mềm** | 3-Layer Architecture (`GUI` – `BLL` – `DAL` + `DTO`) | Tách biệt giao diện, xử lý nghiệp vụ, truy xuất dữ liệu và đối tượng truyền dữ liệu |
 | **IDE & Quản lý gói** | Visual Studio 2022 & NuGet | Solution `DoAn.sln` định dạng VS 2022 (`v17.14`), quản lý gói qua `packages.config` |
 
-### Sơ đồ kiến trúc 3 lớp
 
-```mermaid
-flowchart TD
-    UI["DoAn (GUI - WinForms / Guna.UI2 / ReportViewer)"] -->|"Gọi nghiệp vụ (*BLL)"| BLL["BLL (Business Logic Layer)"]
-    BLL -->|"Gọi truy vấn (*DAL)"| DAL["DAL (Data Access Layer - ADO.NET)"]
-    DAL -->|"T-SQL / SqlClient"| DB[("SQL Server: QuanNuoc")]
-    UI -.->|"Project Reference & DataSource (.rdlc)"| DTO["DTO (Data Transfer Objects)"]
-    BLL -.->|"Project Reference"| DTO
-    DAL -.->|"Project Reference"| DTO
-```
 
 > **Đặc điểm triển khai thực tế:** Trong `.csproj`, `DoAn` có reference tới `BLL`, `DAL`, `DTO`, nhưng mã nguồn form UI đều gọi qua `BLL`. Dữ liệu trao đổi giữa `DAL ↔ BLL ↔ GUI` chủ yếu dùng `DataTable` và tham số rời; các lớp `DTO` (`DoanhThuDTO`, `ChiTietViewDTO`) được dùng làm `GenericObjectDataSource` cho ReportViewer.
 
@@ -205,27 +195,8 @@ DoAn/                                       # Thư mục gốc repository
 
 ---
 
-## 4. Cơ sở dữ liệu (`QuanNuoc.sql`)
 
-```mermaid
-erDiagram
-    NhanVien ||--o{ TaiKhoan : "MaNV"
-    NhanVien ||--o{ HoaDon : "MaNV"
-    DanhMuc ||--o{ Mon : "MaDanhMuc"
-    HoaDon ||--o{ ChiTietHoaDon : "MaHoaDon"
-    Mon ||--o{ ChiTietHoaDon : "MaMon"
-```
 
-| Bảng | Khóa chính | Các cột dữ liệu | Khóa ngoại |
-|---|---|---|---|
-| `NhanVien` | `MaNV` (`IDENTITY`) | `TenNV`, `GioiTinh`, `DienThoai`, `Email`, `ChucVu` | — |
-| `TaiKhoan` | `MaTK` (`IDENTITY`) | `TenDangNhap` (`UNIQUE`), `MatKhau`, `VaiTro`, `MaNV` | `FK_TaiKhoan_NhanVien` → `NhanVien(MaNV)` |
-| `DanhMuc` | `MaDanhMuc` (`IDENTITY`) | `TenDanhMuc` | — |
-| `Mon` | `MaMon` (`IDENTITY`) | `TenMon`, `Gia` (`DECIMAL(10,2)`), `MaDanhMuc`, `HinhAnh`, `TrangThai` (`BIT`, mặc định `1`) | `FK_Mon_DanhMuc` → `DanhMuc(MaDanhMuc)` |
-| `HoaDon` | `MaHoaDon` (`IDENTITY`) | `MaNV`, `NgayLap` (`DEFAULT GETDATE()`), `TongTien`, `TrangThai`, `LoaiDon`, `SoThuTu` | `FK_HoaDon_NhanVien` → `NhanVien(MaNV)` |
-| `ChiTietHoaDon` | `MaCTHD` (`IDENTITY`) | `MaHoaDon`, `MaMon`, `Gia` (`DECIMAL(18,2)`), `SoLuong`, `ThanhTien` | `FK_CTHD_HoaDon` → `HoaDon(MaHoaDon)`, `FK_CTHD_Mon` → `Mon(MaMon)` |
-
----
 
 ## 5. Cách chạy dự án
 
@@ -285,10 +256,6 @@ Mở file `DoAn/DAL/DBConnect.cs` (dòng 13) và sửa giá trị `Server=...` t
 | Tên đăng nhập | Mật khẩu | Vai trò | Màn hình sau đăng nhập |
 |---|---|---|---|
 | `Teo` | `123456` | `Admin` | `FormQuanLy` |
-| `KietLac` | `123456` | `NhanVien` | `FormNhanVien` |
-| `Huy` | `123456` | `NhanVien` | `FormNhanVien` |
-| `Dat` | `123456` | `NhanVien` | `FormNhanVien` |
-| `Than` | `123456` | `NhanVien` | `FormNhanVien` |
 | `Vu` | `123456` | `NhanVien` | `FormNhanVien` |
 
 ### Lưu ý kỹ thuật

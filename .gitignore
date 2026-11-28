@@ -1,0 +1,30 @@
+# Visual Studio user & IDE cache files
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.wsuo
+
+# Build results
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+bld/
+[Ll]og/
+[Ll]ogs/
+
+# NuGet packages (restored via packages.config)
+[Pp]ackages/
+*.nupkg
+*.snupkg
+
+# Test & build artifacts
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.Cache
+
+# OS files
+Thumbs.db
+.DS_Store
